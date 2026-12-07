@@ -2,6 +2,8 @@ import express from 'express'
 const router=express.Router()
 import generateCode from '../generateCode.js'
 import urlModel from '../models/url.model.js'
+
+
 router.post('/',async(req,res)=>{
     const {url}=req.body
     console.log(typeof(url))
