@@ -28,4 +28,25 @@ router.post('/',async(req,res)=>{
 
     return res.status(200).json({message:"URL SHORTENED SUCCEESSFULLY", data:{originalURL: createurl.originalURL, shortCode: createurl.shortCode}})
 })
+
+router.get('/', async(req,res)=>{
+
+
+    const getUrls=await urlModel.find()
+console.log(getUrls)
+    return res.status(200).json({message: "urls fetch successfully", getUrls})
+})
+
+router.delete('/:id',async(req,res)=>{
+    const {id}=req.params
+
+    const url=await urlModel.findById(id)
+
+    if(!id){
+        return res.status(404).json({message:"url not found"})
+    }
+
+    await urlModel.findByIdAndDelete({_id: id})
+    return  res.status(200).json({message:"url deleted successfully"})
+})
 export default router
